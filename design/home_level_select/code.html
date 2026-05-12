@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Math Blitz - Level Select</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#6bff8f",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e4e1ee",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#994100",
+                      "on-surface-variant": "#464555",
+                      "secondary-fixed-dim": "#4ae176",
+                      "surface-container-high": "#eae6f3",
+                      "surface-tint": "#4f44e2",
+                      "primary": "#4d41df",
+                      "on-primary-fixed": "#100069",
+                      "tertiary-fixed-dim": "#ffb690",
+                      "on-surface": "#1b1b24",
+                      "on-primary-fixed-variant": "#3622ca",
+                      "tertiary-fixed": "#ffdbca",
+                      "outline": "#777587",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#675df9",
+                      "outline-variant": "#c7c4d8",
+                      "surface-dim": "#dcd8e5",
+                      "on-tertiary-fixed-variant": "#783200",
+                      "tertiary-container": "#c05400",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#c4c0ff",
+                      "on-primary-container": "#fffbff",
+                      "surface-container-highest": "#e4e1ee",
+                      "surface": "#fcf8ff",
+                      "on-tertiary-container": "#fffbff",
+                      "secondary": "#006e2f",
+                      "surface-container": "#f0ecf9",
+                      "inverse-surface": "#302f39",
+                      "on-secondary-container": "#007432",
+                      "primary-fixed": "#e3dfff",
+                      "on-tertiary-fixed": "#341100",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#6bff8f",
+                      "inverse-on-surface": "#f3effc",
+                      "on-secondary-fixed-variant": "#005321",
+                      "error-container": "#ffdad6",
+                      "inverse-primary": "#c4c0ff",
+                      "surface-container-low": "#f6f2ff",
+                      "on-background": "#1b1b24",
+                      "background": "#fcf8ff",
+                      "on-secondary-fixed": "#002109",
+                      "surface-bright": "#fcf8ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "base": "16px",
+                      "container-margin": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Lexend"],
+                      "label-bold": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-math": ["Lexend"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-math-mobile": ["Lexend"],
+                      "headline-lg": ["Lexend"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-math": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "display-math-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .filled-icon { font-variation-settings: 'FILL' 1 ! from JSON/Global; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm docked full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center w-full px-container-margin py-md max-w-[600px] mx-auto">
+<button class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors p-sm rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary dark:text-primary-fixed-dim">MATH BLITZ</span>
+</div>
+<button class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors p-sm rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="max-w-[600px] mx-auto px-container-margin pt-lg">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center mb-xl">
+<div class="w-24 h-24 mb-md rounded-2xl overflow-hidden shadow-lg border-2 border-primary-container">
+<img alt="Math Blitz Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2YFGP7CQv9iBZ8uS271pppl4_fiJimf-Xcf2ftD3r2OurEvTSVNGKZVV8wQLamIR44hHcpY8sXU2Rm4a3A62QyLGkByBb1WRgzjVnAgWalTYDik-CZrbjAhjSl8UQSUnKc4EUK853lLy5L7GQ1UYVo4eqqjn52Y76UfrbzuVI9wXqVrDVsRJtjT__pXu0O9HSSCfwoum1b6yrVnDy4lSsP-J88yLjCrRZfkaju1TqZ2i_BjVIvuxDp7LL1edWSvzNYjuU0ZYMaDM"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Math Blitz</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Train your brain</p>
+</section>
+<!-- Progress Overview -->
+<section class="bg-surface-container-low rounded-xl p-md mb-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-end mb-sm">
+<h2 class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider">Campaign Progress</h2>
+<span class="font-label-bold text-label-bold text-primary">7 / 25 Levels Complete</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 28%"></div>
+</div>
+</section>
+<!-- Level Grid -->
+<div class="grid grid-cols-3 gap-md mb-xl">
+<!-- Completed Level 1 -->
+<button class="aspect-square bg-secondary-container rounded-xl flex flex-col items-center justify-center border-b-4 border-secondary shadow-sm active:translate-y-1 active:border-b-0 transition-all">
+<span class="font-headline-md text-headline-md text-on-secondary-fixed mb-xs">1</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</button>
+<!-- Completed Level 2 -->
+<button class="aspect-square bg-secondary-container rounded-xl flex flex-col items-center justify-center border-b-4 border-secondary shadow-sm active:translate-y-1 active:border-b-0 transition-all">
+<span class="font-headline-md text-headline-md text-on-secondary-fixed mb-xs">2</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</button>
+<!-- Completed Level 3 -->
+<button class="aspect-square bg-secondary-container rounded-xl flex flex-col items-center justify-center border-b-4 border-secondary shadow-sm active:translate-y-1 active:border-b-0 transition-all">
+<span class="font-headline-md text-headline-md text-on-secondary-fixed mb-xs">3</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</button>
+<!-- Completed Level 4 -->
+<button class="aspect-square bg-secondary-container rounded-xl flex flex-col items-center justify-center border-b-4 border-secondary shadow-sm active:translate-y-1 active:border-b-0 transition-all">
+<span class="font-headline-md text-headline-md text-on-secondary-fixed mb-xs">4</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</button>
+<!-- Completed Level 5 -->
+<button class="aspect-square bg-secondary-container rounded-xl flex flex-col items-center justify-center border-b-4 border-secondary shadow-sm active:translate-y-1 active:border-b-0 transition-all">
+<span class="font-headline-md text-headline-md text-on-secondary-fixed mb-xs">5</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</button>
+<!-- Completed Level 6 -->
+<button class="aspect-square bg-secondary-container rounded-xl flex flex-col items-center justify-center border-b-4 border-secondary shadow-sm active:translate-y-1 active:border-b-0 transition-all">
+<span class="font-headline-md text-headline-md text-on-secondary-fixed mb-xs">6</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</button>
+<!-- Current Level 7 (Active) -->
+<button class="aspect-square bg-primary-container rounded-xl flex flex-col items-center justify-center border-b-4 border-primary shadow-[0_0_20px_rgba(77,65,223,0.3)] animate-pulse active:scale-95 transition-all">
+<span class="font-headline-md text-headline-md text-on-primary-container">7</span>
+<span class="font-label-sm text-label-sm text-on-primary-container/80 mt-xs uppercase">Play</span>
+</button>
+<!-- Locked Level 8 -->
+<div class="aspect-square bg-surface-container rounded-xl flex flex-col items-center justify-center border border-outline-variant opacity-60">
+<span class="material-symbols-outlined text-outline text-[32px]">lock</span>
+<span class="font-label-bold text-label-bold text-outline mt-xs">8</span>
+</div>
+<!-- Locked Level 9 -->
+<div class="aspect-square bg-surface-container rounded-xl flex flex-col items-center justify-center border border-outline-variant opacity-60">
+<span class="material-symbols-outlined text-outline text-[32px]">lock</span>
+<span class="font-label-bold text-label-bold text-outline mt-xs">9</span>
+</div>
+</div>
+<!-- Operator Legend -->
+<section class="bg-surface-container-highest rounded-xl p-md border border-outline-variant">
+<h3 class="font-label-bold text-label-bold text-on-surface mb-md">CHALLENGE TIERS</h3>
+<div class="space-y-sm">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">add</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Addition</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Levels 1 - 5</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">remove</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Subtraction</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Levels 6 - 10</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">close</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface-variant">Multiplication</p>
+<p class="font-label-sm text-label-sm text-outline">Locked (Unlock Lv 10)</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-inverse-surface py-xs px-gutter pb-safe rounded-t-xl shadow-lg border-t border-outline-variant dark:border-outline">
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-6 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="font-label-bold text-label-sm">Play</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-6 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-bold text-label-sm">Stats</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-6 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-bold text-label-sm">Awards</span>
+</button>
+</nav>
+</body></html>

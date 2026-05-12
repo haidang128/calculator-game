@@ -1,98 +1,266 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import {
+  StyleSheet,
+  View,
+  Text,
+  ScrollView,
+  SafeAreaView,
+} from 'react-native';
+import { router } from 'expo-router';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { TIERS } from '@/constants/levels';
+import { useGameStore } from '@/store/game-store';
+import LevelCard from '@/components/level-select/LevelCard';
+import { C, Spacing, Radius } from '@/constants/theme';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const OPERATOR_TIERS = [
+  { icon: 'add' as const,           label: 'Addition',           desc: 'Lv 1–5   · up to 20',          unlockAt: 0  },
+  { icon: 'remove' as const,        label: 'Subtraction',        desc: 'Lv 6–10  · up to 30',          unlockAt: 5  },
+  { icon: 'close' as const,         label: 'Multiplication',     desc: 'Lv 11–15 · 1-digit × 1-digit', unlockAt: 10 },
+  { icon: 'drag-handle' as const,   label: 'Division',           desc: 'Lv 16–20 · all 4 ops',         unlockAt: 15 },
+  { icon: 'trending-up' as const,   label: 'Double Digits',      desc: 'Lv 21–25 · +/− up to 99',      unlockAt: 20 },
+  { icon: 'speed' as const,         label: '2-Digit × 1-Digit',  desc: 'Lv 26–30 · e.g. 84 × 7',       unlockAt: 25 },
+  { icon: 'apps' as const,          label: 'All Ops Hard',       desc: 'Lv 31–35 · 2-digit full mix',   unlockAt: 30 },
+  { icon: 'whatshot' as const,      label: '3-Digit Expert',     desc: 'Lv 36–40 · e.g. 176 + 248',    unlockAt: 35 },
+];
 
-export default function HomeScreen() {
+function chunkArray<T>(arr: T[], size: number): T[][] {
+  const result: T[][] = [];
+  for (let i = 0; i < arr.length; i += size) {
+    result.push(arr.slice(i, i + size));
+  }
+  return result;
+}
+
+export default function LevelSelectScreen() {
+  const { state } = useGameStore();
+  const { progress } = state;
+
+  const levels = TIERS;
+  const completedCount = Object.values(progress.levels).filter((l) => l.completed).length;
+  const totalLevels = levels.length;
+  const progressPct = totalLevels > 0 ? completedCount / totalLevels : 0;
+  const firstLockedLevel = completedCount + 1;
+
+  const rows = chunkArray(levels, 3);
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.safe}>
+      {/* App Bar */}
+      <View style={styles.appBar}>
+        <Text style={styles.appBarTitle}>MATH BLITZ</Text>
+        <Text style={styles.appBarSubtitle}>Train your brain</Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Progress Card */}
+        <View style={styles.progressCard}>
+          <View style={styles.progressHeader}>
+            <Text style={styles.progressLabel}>CAMPAIGN PROGRESS</Text>
+            <Text style={styles.progressCount}>
+              {completedCount} / {totalLevels} Levels Complete
+            </Text>
+          </View>
+          <View style={styles.progressTrack}>
+            <View style={[styles.progressFill, { width: `${progressPct * 100}%` }]} />
+          </View>
+        </View>
+
+        {/* Level Grid */}
+        <Text style={styles.gridTitle}>LEVELS</Text>
+        <View style={styles.grid}>
+          {rows.map((row, rowIndex) => (
+            <View key={rowIndex} style={styles.gridRow}>
+              {row.map((item) => {
+                const lvlProgress = progress.levels[item.level];
+                const isCompleted = lvlProgress?.completed ?? false;
+                const isCurrent = item.level === firstLockedLevel && !isCompleted;
+                const isLocked = item.level > firstLockedLevel && !isCompleted;
+                return (
+                  <View key={item.level} style={styles.cardCell}>
+                    <LevelCard
+                      config={item}
+                      progress={lvlProgress}
+                      isLocked={isLocked}
+                      isCurrent={isCurrent}
+                      onPress={() => router.push(`/game/${item.level}` as any)}
+                    />
+                  </View>
+                );
+              })}
+              {/* Fill empty cells so last row aligns left */}
+              {row.length < 3 &&
+                Array.from({ length: 3 - row.length }).map((_, i) => (
+                  <View key={`empty-${i}`} style={styles.cardCell} />
+                ))}
+            </View>
+          ))}
+        </View>
+
+        {/* Challenge Tiers */}
+        <View style={styles.tiersCard}>
+          <Text style={styles.tiersTitle}>CHALLENGE TIERS</Text>
+          {OPERATOR_TIERS.map((tier) => {
+            const unlocked = completedCount >= tier.unlockAt;
+            return (
+              <View key={tier.label} style={styles.tierRow}>
+                <View style={[styles.tierIcon, !unlocked && styles.tierIconLocked]}>
+                  <MaterialIcons
+                    name={tier.icon}
+                    size={20}
+                    color={unlocked ? C.primary : C.outline}
+                  />
+                </View>
+                <View style={styles.tierText}>
+                  <Text style={[styles.tierLabel, !unlocked && styles.tierLabelLocked]}>
+                    {tier.label}
+                  </Text>
+                  <Text style={styles.tierDesc}>{tier.desc}</Text>
+                </View>
+                {!unlocked && (
+                  <MaterialIcons name="lock" size={16} color={C.outline} style={styles.tierLock} />
+                )}
+              </View>
+            );
+          })}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  safe: { flex: 1, backgroundColor: C.background },
+
+  appBar: {
+    alignItems: 'center',
+    paddingTop: Spacing.md,
+    paddingBottom: Spacing.sm,
+    backgroundColor: C.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: C.outlineVariant,
+    gap: 2,
+  },
+  appBarTitle: {
+    fontFamily: 'Lexend_900Black',
+    fontSize: 20,
+    color: C.primary,
+    letterSpacing: -0.5,
+  },
+  appBarSubtitle: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 13,
+    color: C.onSurfaceVariant,
+  },
+
+  scroll: { flex: 1 },
+  scrollContent: {
+    paddingHorizontal: Spacing.containerMargin,
+    paddingTop: Spacing.lg,
+    paddingBottom: 120,
+  },
+
+  progressCard: {
+    backgroundColor: C.surfaceContainerLow,
+    borderRadius: Radius.md,
+    padding: Spacing.md,
+    marginBottom: Spacing.xl,
+    borderWidth: 1,
+    borderColor: C.outlineVariant,
+  },
+  progressHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Spacing.sm,
+  },
+  progressLabel: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
+    letterSpacing: 0.7,
+    color: C.onSurface,
+    textTransform: 'uppercase',
+  },
+  progressCount: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 13,
+    color: C.primary,
+  },
+  progressTrack: {
+    height: 10,
+    backgroundColor: C.surfaceContainerHighest,
+    borderRadius: Radius.full,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: C.primary,
+    borderRadius: Radius.full,
+  },
+
+  gridTitle: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
+    letterSpacing: 0.7,
+    color: C.onSurface,
+    textTransform: 'uppercase',
+    marginBottom: Spacing.md,
+  },
+  grid: { gap: Spacing.sm },
+  gridRow: {
+    flexDirection: 'row',
+    gap: Spacing.sm,
+  },
+  cardCell: { flex: 1 },
+
+  tiersCard: {
+    backgroundColor: C.surfaceContainerLow,
+    borderRadius: Radius.md,
+    padding: Spacing.md,
+    marginTop: Spacing.xl,
+    borderWidth: 1,
+    borderColor: C.outlineVariant,
+    gap: Spacing.sm,
+  },
+  tiersTitle: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
+    letterSpacing: 0.7,
+    color: C.onSurface,
+    textTransform: 'uppercase',
+    marginBottom: Spacing.xs,
+  },
+  tierRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: Spacing.md,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  tierIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: Radius.DEFAULT,
+    backgroundColor: `${C.primary}1A`,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  tierIconLocked: { backgroundColor: C.surfaceContainerHighest },
+  tierText: { flex: 1 },
+  tierLabel: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 13,
+    color: C.onSurface,
   },
+  tierLabelLocked: { color: C.onSurfaceVariant },
+  tierDesc: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    color: C.onSurfaceVariant,
+    marginTop: 1,
+  },
+  tierLock: { flexShrink: 0 },
 });
