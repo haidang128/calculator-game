@@ -11,7 +11,7 @@ import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { TIERS } from '@/constants/levels';
 import { useGameStore } from '@/store/game-store';
 import LevelCard from '@/components/level-select/LevelCard';
-import { C, Spacing, Radius } from '@/constants/theme';
+import { C, Spacing, Radius, MAX_CONTENT_WIDTH } from '@/constants/theme';
 
 const OPERATOR_TIERS = [
   { icon: 'add' as const,           label: 'Addition',           desc: 'Lv 1–5   · up to 20',          unlockAt: 0  },
@@ -159,6 +159,9 @@ const styles = StyleSheet.create({
 
   scroll: { flex: 1 },
   scrollContent: {
+    width: '100%',
+    maxWidth: MAX_CONTENT_WIDTH,
+    alignSelf: 'center',
     paddingHorizontal: Spacing.containerMargin,
     paddingTop: Spacing.lg,
     paddingBottom: 120,

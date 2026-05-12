@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { C, Spacing, Radius, Typography } from '@/constants/theme';
+import { C, Spacing, Radius, Typography, MAX_CONTENT_WIDTH } from '@/constants/theme';
 import { getMaxScore, getStarRating } from '@/lib/scoring';
 import { getLevelConfig } from '@/constants/levels';
 import { QuestionResult } from '@/types/game';
@@ -42,6 +42,7 @@ export default function ResultScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <View style={styles.inner}>
       {/* Header */}
       <View style={styles.header}>
         <Pressable
@@ -157,12 +158,14 @@ export default function ResultScreen() {
           )}
         </View>
       </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.background },
+  inner: { flex: 1, width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' },
 
   header: {
     flexDirection: 'row',

@@ -3,7 +3,7 @@ import { StyleSheet, View, Text, SafeAreaView, ScrollView } from 'react-native';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useGameStore } from '@/store/game-store';
 import { TIERS } from '@/constants/levels';
-import { C, Spacing, Radius, Typography } from '@/constants/theme';
+import { C, Spacing, Radius, Typography, MAX_CONTENT_WIDTH } from '@/constants/theme';
 
 export default function StatsScreen() {
   const { state } = useGameStore();
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: C.primary,
   },
-  content: { padding: Spacing.containerMargin, paddingBottom: 100 },
+  content: { width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center', padding: Spacing.containerMargin, paddingBottom: 100 },
   sectionTitle: {
     fontFamily: 'Inter_600SemiBold',
     fontSize: 14,

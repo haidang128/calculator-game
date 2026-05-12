@@ -11,8 +11,11 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.haidang812.mathblitz",
-      "buildNumber": "1",
-      "icon": "./assets/images/icon.png"
+      "buildNumber": "2",
+      "icon": "./assets/images/icon.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -44,6 +47,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "1575d6d7-8ef3-4edf-849c-1d2be6eeec07"
+      }
     }
   }
 }

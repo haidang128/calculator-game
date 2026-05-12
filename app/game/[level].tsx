@@ -10,7 +10,7 @@ import TimerRing from '@/components/game/TimerRing';
 import HeartsDisplay from '@/components/game/HeartsDisplay';
 import QuestionDisplay from '@/components/game/QuestionDisplay';
 import FeedbackOverlay from '@/components/game/FeedbackOverlay';
-import { C, Spacing, Radius } from '@/constants/theme';
+import { C, Spacing, Radius, MAX_CONTENT_WIDTH } from '@/constants/theme';
 
 export default function GameScreen() {
   const { level: levelParam } = useLocalSearchParams<{ level: string }>();
@@ -49,6 +49,7 @@ export default function GameScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <View style={styles.inner}>
       {/* ── Header ── */}
       <View style={styles.header}>
         <Pressable onPress={() => router.back()} style={styles.headerBtn}>
@@ -107,12 +108,14 @@ export default function GameScreen() {
         feedback={engine.feedback}
         pointsEarned={lastCorrectResult?.pointsEarned}
       />
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.background },
+  inner: { flex: 1, width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' },
 
   header: {
     flexDirection: 'row',

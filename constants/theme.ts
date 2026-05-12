@@ -110,6 +110,8 @@ export const Typography = {
   labelSm: { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 16 },
 } as const;
 
+export const MAX_CONTENT_WIDTH = 560;
+
 export const Fonts = Platform.select({
   ios: {
     sans: 'system-ui',
